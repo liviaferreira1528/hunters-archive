@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Hunter's Archive — Men of Letters</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=IM+Fell+English:ital@0;1&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div id="noise"></div>
+<div id="vig"></div>
+<div id="cur"></div>
+<div id="cur2"></div>
+<canvas id="ptcl"></canvas>
+
+<button id="theme-btn" onclick="toggleTheme()" title="Alternar tema">🌙</button>
+
+<!-- BACK TO TOP -->
+<button id="back-top" title="Voltar ao topo">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<!-- ████  INTRO  ████ -->
+<div id="intro">
+  <div class="i-noise"></div>
+  <div class="i-scan"></div>
+
+  <!-- FASE 1: Impala 67 SVG -->
+  <div id="i-road">
+    <svg width="100%" height="100%" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="skyG" cx="50%" cy="20%" r="80%">
+          <stop offset="0%" stop-color="#1a0c04"/>
+          <stop offset="60%" stop-color="#0a0402"/>
+          <stop offset="100%" stop-color="#000"/>
+        </radialGradient>
+        <linearGradient id="roadG" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#1c1408"/>
+          <stop offset="100%" stop-color="#0c0a06"/>
+        </linearGradient>
+        <radialGradient id="moonG" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ecddb0"/>
+          <stop offset="100%" stop-color="#c8aa70"/>
+        </radialGradient>
+        <radialGradient id="glowL" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#d49020" stop-opacity="1"/>
+          <stop offset="100%" stop-color="#d49020" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="horizG" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#8a2005" stop-opacity=".5"/>
+          <stop offset="100%" stop-color="#8a2005" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
+        <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
+        <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+
+      <!-- Céu -->
+      <rect width="1920" height="1080" fill="url(#skyG)"/>
+
+      <!-- Estrelas -->
+      <circle cx="200" cy="80" r="1" fill="#e8d8b0" opacity=".7"/>
+      <circle cx="380" cy="120" r="1.5" fill="#e8d8b0" opacity=".5"/>
+      <circle cx="520" cy="55" r="1" fill="#e8d8b0" opacity=".8"/>
+      <circle cx="750" cy="95" r="1" fill="#e8d8b0" opacity=".6"/>
+      <circle cx="920" cy="40" r="1.5" fill="#e8d8b0" opacity=".4"/>
+      <circle cx="1100" cy="75" r="1" fill="#e8d8b0" opacity=".7"/>
+      <circle cx="1320" cy="50" r="1" fill="#e8d8b0" opacity=".5"/>
+      <circle cx="1480" cy="110" r="1.5" fill="#e8d8b0" opacity=".6"/>
+      <circle cx="1700" cy="60" r="1" fill="#e8d8b0" opacity=".8"/>
+      <circle cx="290" cy="180" r="1" fill="#e8d8b0" opacity=".4"/>
+      <circle cx="850" cy="160" r="1" fill="#e8d8b0" opacity=".5"/>
+      <circle cx="1550" cy="150" r="1.5" fill="#e8d8b0" opacity=".4"/>
+
+      <!-- Lua -->
+      <circle cx="1650" cy="130" r="55" fill="url(#moonG)" opacity=".7" filter="url(#blur3)"/>
+      <circle cx="1650" cy="130" r="48" fill="url(#moonG)" opacity=".9"/>
+      <circle cx="1665" cy="118" r="48" fill="#0a0402" opacity=".65"/>
+      <circle cx="1635" cy="145" r="7" fill="#b89a5a" opacity=".4"/>
+      <circle cx="1660" cy="120" r="4" fill="#b89a5a" opacity=".3"/>
+      <circle cx="1645" cy="105" r="5" fill="#b89a5a" opacity=".25"/>
+
+      <!-- Montanhas -->
+      <polygon points="0,580 120,480 220,540 340,440 480,520 600,430 720,500 800,580" fill="#0e0806" opacity=".8"/>
+      <polygon points="800,580 900,460 1020,530 1150,440 1280,500 1400,430 1520,490 1650,430 1780,510 1920,450 1920,580" fill="#0a0604" opacity=".9"/>
+
+      <!-- Névoa horizonte -->
+      <ellipse cx="960" cy="580" rx="960" ry="80" fill="url(#horizG)"/>
+
+      <!-- Estrada -->
+      <polygon points="640,580 1280,580 1920,1080 0,1080" fill="url(#roadG)"/>
+      <polygon points="640,580 1280,580 1920,1080 0,1080" fill="#0a0806" opacity=".4"/>
+      <line x1="960" y1="585" x2="960" y2="680" stroke="#c8a060" stroke-width="4" stroke-dasharray="50,35" opacity=".45"/>
+      <line x1="958" y1="680" x2="953" y2="800" stroke="#c8a060" stroke-width="5" stroke-dasharray="55,40" opacity=".38"/>
+      <line x1="950" y1="800" x2="940" y2="1080" stroke="#c8a060" stroke-width="7" stroke-dasharray="60,45" opacity=".3"/>
+      <line x1="640" y1="580" x2="0" y2="1080" stroke="#4a3010" stroke-width="2.5" opacity=".6"/>
+      <line x1="1280" y1="580" x2="1920" y2="1080" stroke="#4a3010" stroke-width="2.5" opacity=".6"/>
+
+      <!-- ═══ IMPALA 1967 ═══ -->
+      <g transform="translate(540,590)">
+        <!-- Sombra -->
+        <ellipse cx="380" cy="228" rx="360" ry="24" fill="#000" opacity=".6" filter="url(#blur6)"/>
+
+        <!-- Corpo principal - lateral esquerda e capô -->
+        <path d="M55,125 L95,82 L590,82 L630,92 L658,125 L658,165 L55,165 Z" fill="#0e1014"/>
+        <path d="M95,97 L578,97" stroke="#1e2028" stroke-width="1.5" opacity=".6"/>
+
+        <!-- Parabrisa -->
+        <path d="M105,82 L142,38 L558,38 L595,82 Z" fill="#1a2535" opacity=".88"/>
+        <path d="M142,38 L558,38" stroke="#2a3a50" stroke-width="1" opacity=".5"/>
+        <path d="M105,82 L142,38" stroke="#080a0e" stroke-width="9" stroke-linejoin="round"/>
+        <path d="M595,82 L558,38" stroke="#080a0e" stroke-width="9" stroke-linejoin="round"/>
+        <line x1="350" y1="38" x2="350" y2="82" stroke="#080a0e" stroke-width="5"/>
+        <!-- Reflexo parabrisa -->
+        <path d="M160,45 Q260,38 340,44" fill="none" stroke="#fff" stroke-width="1.5" opacity=".07"/>
+
+        <!-- Teto -->
+        <path d="M142,38 L178,10 L522,10 L558,38 Z" fill="#0c1015"/>
+        <path d="M178,10 L522,10" stroke="#181c22" stroke-width="1.5"/>
+
+        <!-- Pilares B -->
+        <rect x="172" y="10" width="11" height="72" fill="#080a0e" rx="1"/>
+        <rect x="517" y="10" width="11" height="72" fill="#080a0e" rx="1"/>
+
+        <!-- Janelas laterais -->
+        <path d="M183,42 L516,42 L516,80 L183,80 Z" fill="#151f2e" opacity=".78"/>
+        <line x1="348" y1="42" x2="348" y2="80" stroke="#080a0e" stroke-width="4"/>
+        <!-- Reflexo janela -->
+        <path d="M190,48 L300,46" fill="none" stroke="#fff" stroke-width="1" opacity=".05"/>
+
+        <!-- Lateral - painel principal -->
+        <path d="M55,165 L658,165 L712,185 L712,225 L5,225 L5,185 Z" fill="#101418"/>
+        <path d="M5,188 L712,188" stroke="#1c2025" stroke-width="2"/>
+        <!-- Friso cromado -->
+        <path d="M55,176 L648,176 L662,179 L648,182 L55,182 Z" fill="#3a3c42" opacity=".85"/>
+        <path d="M55,176 L648,176 L662,179 L648,182 L55,182 Z" fill="#fff" opacity=".08"/>
+
+        <!-- Frente -->
+        <path d="M55,125 L5,145 L5,205 L55,225 L55,125 Z" fill="#0c1015"/>
+        <!-- Grade frontal -->
+        <rect x="7" y="148" width="44" height="48" fill="#08090c" rx="2"/>
+        <line x1="7" y1="155" x2="51" y2="155" stroke="#1a1c22" stroke-width="1.5"/>
+        <line x1="7" y1="162" x2="51" y2="162" stroke="#1a1c22" stroke-width="1.5"/>
+        <line x1="7" y1="169" x2="51" y2="169" stroke="#1a1c22" stroke-width="1.5"/>
+        <line x1="7" y1="176" x2="51" y2="176" stroke="#1a1c22" stroke-width="1.5"/>
+        <line x1="7" y1="183" x2="51" y2="183" stroke="#1a1c22" stroke-width="1.5"/>
+        <line x1="7" y1="190" x2="51" y2="190" stroke="#1a1c22" stroke-width="1.5"/>
+        <!-- Emblema Chevy -->
+        <rect x="18" y="192" width="22" height="7" fill="#8a8a92" rx="1"/>
+        <text x="29" y="198" font-family="sans-serif" font-size="5" fill="#bbb" text-anchor="middle">✦</text>
+
+        <!-- Traseira -->
+        <path d="M658,125 L712,145 L712,205 L658,225 L658,125 Z" fill="#0c1015"/>
+        <!-- Lanterna traseira grande -->
+        <rect x="661" y="148" width="42" height="55" fill="#1a0808" rx="2"/>
+        <line x1="661" y1="170" x2="703" y2="170" stroke="#280a0a" stroke-width="1.5"/>
+        <line x1="661" y1="180" x2="703" y2="180" stroke="#280a0a" stroke-width="1.5"/>
+        <!-- Luz acesa -->
+        <rect x="663" y="150" width="38" height="18" fill="#c82020" opacity=".75" rx="1"/>
+        <rect x="663" y="150" width="38" height="18" fill="#ff4040" opacity=".25" rx="1" filter="url(#blur3)"/>
+        <!-- Luz freio -->
+        <rect x="663" y="172" width="38" height="9" fill="#c82020" opacity=".55" rx="1"/>
+        <!-- Ré -->
+        <rect x="663" y="184" width="18" height="16" fill="#e8e0c8" opacity=".28" rx="1"/>
+        <!-- Sinal direção -->
+        <rect x="663" y="184" width="18" height="16" fill="#e87020" opacity=".18" rx="1"/>
+
+        <!-- Para-choque dianteiro cromado -->
+        <path d="M4,202 L9,207 L56,215 L60,210 L56,204 L9,196 Z" fill="#585860"/>
+        <path d="M4,202 L9,207 L56,215 L60,210 L56,204 L9,196 Z" fill="#fff" opacity=".22"/>
+        <path d="M6,198 L54,206" stroke="#ddd" stroke-width="1" opacity=".4"/>
+
+        <!-- Para-choque traseiro cromado -->
+        <path d="M656,204 L660,210 L710,207 L714,202 L710,196 L660,200 Z" fill="#585860"/>
+        <path d="M656,204 L660,210 L710,207 L714,202 L710,196 L660,200 Z" fill="#fff" opacity=".22"/>
+
+        <!-- RODAS dianteira -->
+        <circle cx="98" cy="228" r="44" fill="#080808"/>
+        <circle cx="98" cy="228" r="40" fill="#121215"/>
+        <circle cx="98" cy="228" r="44" fill="none" stroke="#1c1c20" stroke-width="3"/>
+        <!-- Aro dianteiro -->
+        <circle cx="98" cy="228" r="30" fill="#181820"/>
+        <circle cx="98" cy="228" r="30" fill="none" stroke="#3a3a42" stroke-width="2"/>
+        <circle cx="98" cy="228" r="19" fill="#242430"/>
+        <circle cx="98" cy="228" r="15" fill="#343442"/>
+        <circle cx="98" cy="228" r="15" fill="none" stroke="#7a7a85" stroke-width="1.5"/>
+        <line x1="98" y1="213" x2="98" y2="243" stroke="#7a7a85" stroke-width="1.5" opacity=".7"/>
+        <line x1="83" y1="219" x2="113" y2="237" stroke="#7a7a85" stroke-width="1.5" opacity=".7"/>
+        <line x1="83" y1="237" x2="113" y2="219" stroke="#7a7a85" stroke-width="1.5" opacity=".7"/>
+        <circle cx="98" cy="228" r="4.5" fill="#c8c8d2"/>
+
+        <!-- RODAS traseira -->
+        <circle cx="612" cy="228" r="44" fill="#080808"/>
+        <circle cx="612" cy="228" r="40" fill="#121215"/>
+        <circle cx="612" cy="228" r="44" fill="none" stroke="#1c1c20" stroke-width="3"/>
+        <circle cx="612" cy="228" r="30" fill="#181820"/>
+        <circle cx="612" cy="228" r="30" fill="none" stroke="#3a3a42" stroke-width="2"/>
+        <circle cx="612" cy="228" r="19" fill="#242430"/>
+        <circle cx="612" cy="228" r="15" fill="#343442"/>
+        <circle cx="612" cy="228" r="15" fill="none" stroke="#7a7a85" stroke-width="1.5"/>
+        <line x1="612" y1="213" x2="612" y2="243" stroke="#7a7a85" stroke-width="1.5" opacity=".7"/>
+        <line x1="597" y1="219" x2="627" y2="237" stroke="#7a7a85" stroke-width="1.5" opacity=".7"/>
+        <line x1="597" y1="237" x2="627" y2="219" stroke="#7a7a85" stroke-width="1.5" opacity=".7"/>
+        <circle cx="612" cy="228" r="4.5" fill="#c8c8d2"/>
+
+        <!-- FARÓIS -->
+        <rect x="8" y="123" width="40" height="48" fill="none" stroke="#242830" stroke-width="1.5" rx="2"/>
+        <line x1="8" y1="145" x2="48" y2="145" stroke="#242830" stroke-width="1"/>
+        <!-- Farol superior -->
+        <ellipse cx="28" cy="134" rx="16" ry="10" fill="#161820" stroke="#343840" stroke-width="1"/>
+        <ellipse cx="28" cy="134" rx="13" ry="8" fill="#c89a18" opacity=".95"/>
+        <ellipse cx="28" cy="134" rx="13" ry="8" fill="#fff5d0" opacity=".6" filter="url(#glow)"/>
+        <!-- Farol inferior -->
+        <ellipse cx="28" cy="152" rx="16" ry="9" fill="#161820" stroke="#343840" stroke-width="1"/>
+        <ellipse cx="28" cy="152" rx="13" ry="7" fill="#c89a18" opacity=".7"/>
+        <!-- Beams luminosos -->
+        <polygon points="12,127 -220,55 -220,215 12,141" fill="url(#glowL)" opacity=".18"/>
+        <polygon points="12,146 -180,100 -180,200 12,160" fill="url(#glowL)" opacity=".12"/>
+        <!-- Reflexo faróis na estrada -->
+        <ellipse cx="0" cy="340" rx="130" ry="35" fill="#d49020" opacity=".07" filter="url(#blur6)"/>
+
+        <!-- Placa KAZ 2Y5 -->
+        <rect x="326" y="207" width="68" height="21" fill="#c8b060" rx="1"/>
+        <rect x="328" y="209" width="64" height="17" fill="#d4bc70" rx="1"/>
+        <text x="360" y="221" font-family="monospace" font-size="8" fill="#1a1208" text-anchor="middle" font-weight="bold">KAZ 2Y5</text>
+
+        <!-- Antena -->
+        <line x1="182" y1="10" x2="176" y2="-48" stroke="#3a3c42" stroke-width="1.5"/>
+
+        <!-- Espelhos -->
+        <path d="M55,92 L39,97 L39,108 L54,108 L58,92 Z" fill="#14181e"/>
+        <path d="M658,92 L674,97 L674,108 L659,108 L655,92 Z" fill="#14181e"/>
+
+        <!-- Linhas de porta -->
+        <path d="M183,167 L347,167 L347,222 L183,222" fill="none" stroke="#0a0c10" stroke-width="2"/>
+        <path d="M352,167 L516,167 L516,222 L352,222" fill="none" stroke="#0a0c10" stroke-width="2"/>
+        <!-- Maçanetas -->
+        <rect x="268" y="190" width="19" height="6" fill="#282830" rx="2"/>
+        <rect x="433" y="190" width="19" height="6" fill="#282830" rx="2"/>
+
+        <!-- Brilho capô -->
+        <path d="M200,97 Q355,90 505,97" fill="none" stroke="#fff" stroke-width="0.5" opacity=".06"/>
+      </g>
+
+      <!-- Reflexo traseiro na estrada -->
+      <ellipse cx="930" cy="840" rx="90" ry="22" fill="#c82020" opacity=".05" filter="url(#blur6)"/>
+
+      <!-- Texto da intro -->
+      <text x="960" y="1000" font-family="Cinzel, serif" font-size="17" fill="#c8a060" text-anchor="middle" opacity=".4" letter-spacing="8">SAVING PEOPLE. HUNTING THINGS.</text>
+    </svg>
+  </div>
+
+  <!-- FASE 2: Previously on -->
+  <div id="i-prev">
+    <div class="i-prev-label">previously on supernatural…</div>
+    <div class="i-prev-text" id="i-prev-text"><span class="i-cursor"></span></div>
+  </div>
+
+  <!-- FASE 3: Título -->
+  <div id="i-title">
+    <div class="it-eye" id="it-eye">O Evangelho de Winchester</div>
+    <div class="it-main" id="it-main">SUPERNATURAL</div>
+    <div class="it-sub" id="it-sub">15 Temporadas · 327 Episódios · Um Legado Eterno</div>
+    <div class="it-quote" id="it-quote">"Saving People, Hunting Things. The Family Business."</div>
+  </div>
+
+  <!-- FASE 4: Terminal -->
+  <div id="i-term">
+    <div class="term-box">
+      <div class="term-top"></div>
+      <div id="term-lines"></div>
+      <div style="display:flex;justify-content:center;margin-top:20px;">
+        <button class="t-enter" id="t-enter-btn" onclick="closeIntro()">⚡ Entrar no Arquivo</button>
+      </div>
+    </div>
+  </div>
+
+  <button id="skip-btn" onclick="closeIntro()">Pular introdução ↓</button>
+</div>
+
+<!-- ████  SITE COMPLETO  ████ -->
+<div id="site" style="display:none;">
+
+<nav id="nav">
+  <div class="nav-logo">Hunter's <em>Archive</em></div>
+  <div class="nav-links">
+    <a href="#hero"      onclick="go(event,'hero')">Início</a>
+    <a href="#wiki"      onclick="go(event,'wiki')">Personagens</a>
+    <a href="#lore"      onclick="go(event,'lore')">Lore</a>
+    <a href="#tree-sec"  onclick="go(event,'tree-sec')">Genealogia</a>
+    <a href="#books-sec" onclick="go(event,'books-sec')">Livros</a>
+    <a href="#anime-sec" onclick="go(event,'anime-sec')">Anime</a>
+    <a href="#impala"    onclick="go(event,'impala')">Impala</a>
+    <a href="#seasons"   onclick="go(event,'seasons')">Temporadas</a>
+    <a href="#quiz-sec"  onclick="go(event,'quiz-sec')">Quiz</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-fire"></div>
+  <div class="hero-grid" style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 49px,rgba(50,30,10,.04) 50px),repeating-linear-gradient(90deg,transparent,transparent 49px,rgba(50,30,10,.04) 50px);"></div>
+  <svg class="hero-pent-bg" viewBox="0 0 400 400" fill="none">
+    <circle cx="200" cy="200" r="192" stroke="#c8881e" stroke-width="1.5"/>
+    <circle cx="200" cy="200" r="166" stroke="#c8881e" stroke-width=".4"/>
+    <circle cx="200" cy="200" r="62"  stroke="#c8881e" stroke-width=".5"/>
+    <polygon points="200,18 375,280 46,168 354,168 25,280" fill="none" stroke="#c8881e" stroke-width="1.5"/>
+  </svg>
+  <svg class="hero-wings-bg" viewBox="0 0 510 165" fill="none">
+    <path d="M255,82 Q176,9 48,46 Q118,68 166,125 Q210,68 255,82" fill="rgba(200,136,30,.65)"/>
+    <path d="M255,82 Q334,9 462,46 Q392,68 344,125 Q300,68 255,82" fill="rgba(200,136,30,.65)"/>
+    <path d="M255,82 Q146,26 16,76 Q100,88 214,133 Q234,88 255,82" fill="rgba(200,136,30,.27)"/>
+    <path d="M255,82 Q364,26 494,76 Q410,88 296,133 Q276,88 255,82" fill="rgba(200,136,30,.27)"/>
+  </svg>
+  <div class="hero-c">
+    <svg class="hero-seal" viewBox="0 0 100 100" fill="none">
+      <circle cx="50" cy="50" r="46" stroke="#c8881e" stroke-width="2"/>
+      <circle cx="50" cy="50" r="36" stroke="#c8881e" stroke-width=".8"/>
+      <circle cx="50" cy="50" r="13" stroke="#c8881e" stroke-width="1.5"/>
+      <circle cx="50" cy="50" r="4.5" fill="#c8881e"/>
+      <polygon points="50,8 88,72 12,44 88,44 12,72" fill="none" stroke="#c8881e" stroke-width="1.5"/>
+    </svg>
+    <div class="hero-eyebrow">O Evangelho de Winchester · Lebanon, Kansas · Desde 2005</div>
+    <h1 class="hero-title">SUPERNATURAL</h1>
+    <div class="hero-season">15 Temporadas · 327 Episódios · Um Legado</div>
+    <p class="hero-tag">O arquivo completo dos Men of Letters. Caçadores, demônios, anjos, livros, anime — e os segredos que mantêm o mundo de pé.</p>
+    <div class="hero-quote">— Saving People. Hunting Things. The Family Business. —</div>
+    <div class="hero-btns">
+      <button class="hbtn hbtn-p" onclick="scrollS('wiki')">📖 Personagens</button>
+      <button class="hbtn hbtn-g" onclick="scrollS('tree-sec')">🌳 Genealogia</button>
+      <button class="hbtn hbtn-g" onclick="scrollS('books-sec')">📚 Livros</button>
+      <button class="hbtn hbtn-g" onclick="scrollS('anime-sec')">🎌 Anime</button>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 3v12M5 11l4 4 4-4"/></svg>
+    <span>ROLAR</span>
+  </div>
+</section>
+
+<!-- STAT BAR -->
+<div class="stat-bar">
+  <div class="sbi-w">
+    <div class="sbi"><span class="sbi-n">15</span><span class="sbi-l">Temporadas</span></div>
+    <div class="sbi"><span class="sbi-n">327</span><span class="sbi-l">Episódios</span></div>
+    <div class="sbi"><span class="sbi-n" id="char-count">20</span><span class="sbi-l">Personagens</span></div>
+    <div class="sbi"><span class="sbi-n">12</span><span class="sbi-l">Livros</span></div>
+    <div class="sbi"><span class="sbi-n">22</span><span class="sbi-l">Eps. Anime</span></div>
+    <div class="sbi"><span class="sbi-n">2005</span><span class="sbi-l">Estreia</span></div>
+  </div>
+</div>
+
+<!-- PERSONAGENS -->
+<section id="wiki" class="sec">
+  <div class="wrap">
+    <div class="sec-eye">Arquivo dos Caçadores</div>
+    <h2 class="sec-h">Personagens</h2>
+    <p class="sec-sub">Heróis, vilões, anjos caídos e criaturas que andam nas sombras.</p>
+    <div class="upload-tip">📸 Passe o mouse no card → clique <strong>📷 Trocar foto</strong> → selecione do computador. As fotos ficam salvas mesmo após fechar o site!</div>
+    <div class="filter-bar" id="filter-bar">
+      <button class="fb on" data-f="all">Todos</button>
+      <button class="fb" data-f="hunter">Caçadores</button>
+      <button class="fb" data-f="demon">Demônios</button>
+      <button class="fb" data-f="angel">Anjos</button>
+      <button class="fb" data-f="archangel">Arcanjos</button>
+      <button class="fb" data-f="god">Divindades</button>
+      <button class="fb" data-f="reaper">Ceifadores</button>
+      <button class="fb" data-f="vampire">Vampiros</button>
+      <button class="fb" data-f="witch">Bruxas</button>
+      <button class="fb" data-f="nephilim">Nephilim</button>
+    </div>
+    <!-- SEARCH -->
+    <div class="char-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input id="char-search-input" type="text" placeholder="Buscar por nome, ator ou facção…"/>
+    </div>
+    <div class="chars" id="chars-grid"></div>
+  </div>
+</section>
+
+<!-- LORE -->
+<section id="lore" class="sec">
+  <div class="wrap">
+    <div class="sec-eye">Conhecimento Proibido</div>
+    <h2 class="sec-h">Mitologia & Lore</h2>
+    <p class="sec-sub">Os segredos do universo sobrenatural, registrados no Diário de John Winchester.</p>
+    <div class="lore-grid" id="lore-grid"></div>
+  </div>
+</section>
+
+<!-- ÁRVORE GENEALÓGICA -->
+<section id="tree-sec" class="sec">
+  <div class="wrap">
+    <div class="sec-eye">Conexões & Origens</div>
+    <h2 class="sec-h">Árvore Genealógica</h2>
+    <p class="sec-sub">As relações familiares, de sangue, de vasos e de poder que conectam os personagens. Clique em qualquer nó para ver os detalhes.</p>
+    <div id="tree-wrap">
+      <svg id="tree-svg" viewBox="0 0 1100 660" xmlns="http://www.w3.org/2000/svg" style="width:100%;min-width:1100px;display:block;"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- LIVROS -->
+<section id="books-sec" class="sec">
+  <div class="wrap">
+    <div class="sec-eye">Arquivo Literário</div>
+    <h2 class="sec-h">A Saga em Livros</h2>
+    <p class="sec-sub">22 novelas oficiais publicadas pela HarperCollins. Histórias inéditas dos Winchester que a série nunca mostrou.</p>
+    <div class="books-intro-text">
+      <p>Os livros de <em>Supernatural</em> são uma série de novelas originais publicadas entre 2009 e 2013, escritas por autores como <em>Keith R.A. DeCandido</em>, <em>Carrie Vaughn</em> e <em>Tim Waggoner</em>. Cada volume conta uma caçada inédita dos irmãos Winchester.</p>
+      <p>Além das novelas, existem as <em>Escrituras de Winchester</em> — os livros do profeta Chuck Shurley que aparecem na própria série, descrevendo as aventuras de Sam e Dean como ficção científica.</p>
+    </div>
+    <div class="books-grid" id="books-grid"></div>
+    <div class="books-cta">
+      <div class="books-cta-h">📖 22 volumes no total</div>
+      <div class="books-cta-s">A série completa está disponível em inglês. Cada livro é uma aventura standalone — perfeita para ler entre as temporadas.</div>
+      <button class="cta-btn" onclick="alert('Busque por \'Supernatural Novel Series\' na Amazon ou livrarias! 📚')">Encontrar os Livros</button>
+    </div>
+  </div>
+</section>
+
+<!-- ANIME -->
+<section id="anime-sec" class="sec">
+  <div class="wrap anime-content">
+    <div class="anime-aura"></div>
+    <div class="sec-eye">Adaptação Animada</div>
+    <h2 class="sec-h">Supernatural: The Anime Series</h2>
+    <p class="sec-sub">22 episódios. O mesmo destino — em anime. Produzido pelo estúdio Madhouse em 2011.</p>
+    <div class="anime-banner">
+      <div class="anime-info">
+        <div class="anime-label">スーパーナチュラル · Anime Oficial · 2011</div>
+        <h3 class="anime-h">Supernatural<br/>The Anime Series</h3>
+        <div class="anime-jp">スーパーナチュラル · Madhouse · 22 Episódios</div>
+        <p class="anime-desc">Em 2011, a <em>Madhouse</em> — o mesmo estúdio por trás de <em>Death Note</em>, <em>Hunter x Hunter</em> e <em>Trigun</em> — criou uma adaptação animada oficial de Supernatural. A série reconta as <em>Temporadas 1 e 2</em> com nova perspectiva visual, além de dois episódios completamente originais.</p>
+        <p class="anime-desc"><em>Jared Padalecki</em> dublou Sam Winchester na versão inglesa. <em>Jensen Ackles</em> gravou episódios especiais.</p>
+        <div class="anime-meta">
+          <div class="am"><div class="am-l">Estúdio</div><div class="am-v">Madhouse</div></div>
+          <div class="am"><div class="am-l">Episódios</div><div class="am-v">22 + especiais</div></div>
+          <div class="am"><div class="am-l">Ano</div><div class="am-v">2011</div></div>
+          <div class="am"><div class="am-l">Cobre</div><div class="am-v">Temporadas 1–2</div></div>
+          <div class="am"><div class="am-l">Dubladores JP</div><div class="am-v">Nakamura / Touchi</div></div>
+          <div class="am"><div class="am-l">Dublagem EN</div><div class="am-v">Padalecki / Ackles</div></div>
+        </div>
+        <div class="anime-badges">
+          <div class="anime-badge">Madhouse</div>
+          <div class="anime-badge">Canon Oficial</div>
+          <div class="anime-badge">22 Episódios</div>
+          <div class="anime-badge">Dublagem Original</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;">
+        <div class="anime-screen">
+          <div class="anime-screen-in">
+            <span class="anime-big-emo">⛧</span>
+            <div class="anime-screen-t">Supernatural Anime</div>
+            <div class="anime-screen-s">Madhouse · 2011</div>
+          </div>
+          <div class="anime-screen-badge">スーパーナチュラル</div>
+        </div>
+      </div>
+    </div>
+    <div class="sec-eye" style="margin-bottom:26px;">Episódios Destacados</div>
+    <div class="anime-eps-grid" id="anime-eps"></div>
+    <div class="anime-cta">
+      <div class="anime-cta-h">🎌 Onde Assistir</div>
+      <div class="anime-cta-s">Disponível em DVD/Blu-ray e em plataformas de streaming especializadas em anime.</div>
+      <button class="cta-pur" onclick="alert('Busque \'Supernatural: The Anime Series\' no Funimation ou Amazon! 🎌')">Assistir no Funimation</button>
+      <button class="cta-pur" onclick="alert('Disponível em DVD/Blu-ray na Amazon! 📀')">Comprar DVD</button>
+    </div>
+  </div>
+</section>
+
+<!-- IMPALA -->
+<section id="impala">
+  <div class="imp-aura"></div>
+  <div class="imp-in">
+    <span class="imp-e">🚗</span>
+    <h2 class="imp-h">A Rainha da Estrada</h2>
+    <p class="imp-t">Um Chevrolet Impala 1967, placa Kansas KAZ 2Y5. Não é apenas um carro — é o lar dos Winchester. Dean a chama de "Baby". O baú guarda um arsenal completo. O banco traseiro viu conversas que mudaram o destino do mundo.</p>
+    <div class="imp-specs">
+      <div class="isp"><div class="isp-l">Modelo</div><div class="isp-v">Chevrolet Impala</div></div>
+      <div class="isp"><div class="isp-l">Ano</div><div class="isp-v">1967</div></div>
+      <div class="isp"><div class="isp-l">Placa</div><div class="isp-v">KAZ 2Y5</div></div>
+      <div class="isp"><div class="isp-l">Apelido</div><div class="isp-v">"Baby"</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEMPORADAS -->
+<section id="seasons" class="sec">
+  <div class="wrap">
+    <div class="sec-eye">A Jornada Completa</div>
+    <h2 class="sec-h">15 Temporadas</h2>
+    <p class="sec-sub">De Jericho, Califórnia, ao fim de tudo.</p>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz-sec" class="sec">
+  <div class="wrap">
+    <div class="sec-eye">Teste de Conhecimento</div>
+    <h2 class="sec-h">Você Sobreviveria?</h2>
+    <p class="sec-sub">Prove que você conhece o universo sobrenatural melhor que um caçador leigo.</p>
+    <div class="quiz-box">
+      <div class="quiz-c" id="quiz-c"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="ft-pent">⛧</span>
+  <div class="ft-h">HUNTER'S ARCHIVE</div>
+  <div class="ft-tag">THE WINCHESTER GOSPEL — MEN OF LETTERS</div>
+  <p class="ft-sub">Baseado na série Supernatural (2005–2020), criada por Eric Kripke para a The CW. Anime por Madhouse (2011). Livros pela HarperCollins (2009–2013). Feito com amor por fãs, para fãs.</p>
+</footer>
+
+</div><!-- /#site -->
+
+<!-- MODAL -->
+<div id="modal-ov" onclick="handleMov(event)">
+  <div id="modal">
+    <div class="m-bar"></div>
+    <button class="m-x" onclick="closeM()">✕</button>
+    <div class="m-lay">
+      <div class="m-port" id="m-port"></div>
+      <div class="m-body" id="m-body"></div>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="photo-input" accept="image/*" style="display:none" onchange="handleUpload(event)"/>
+
+<script src="app.js"></script>
+</body>
+</html>
